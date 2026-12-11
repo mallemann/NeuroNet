@@ -4,8 +4,17 @@
 
 ![NeuroNet: Netz trainieren und testen](TopIMG.jpg)
 
-Ein einfaches neuronales Netz zum Ausprobieren: zwei Eingaben, zwei versteckte Neuronen, eine Ausgabe.
-Es lernt **XOR, AND, Addition und Multiplikation** und zeigt dabei alle Gewichte und Zwischenwerte.
+**KI von ganz unten verstehen.** NeuroNet ist ein neuronales Netz, das klein genug ist, um es ganz zu
+überblicken: zwei Eingaben, zwei versteckte Neuronen, eine Ausgabe, zusammen neun Zahlen (Gewichte und
+Bias-Werte). Es lernt **XOR, AND, Addition und Multiplikation**. Man sieht zu, wie sich die Zahlen beim
+Training einpendeln, und kann jeden Rechenschritt nachvollziehen.
+
+Niemand programmiert dabei die Lösung: Dasselbe Netz lernt alle vier Aufgaben, allein aus Beispielen.
+Auch grosse KI-Modelle bestehen im Kern aus Gewichten, die beim Training schrittweise angepasst werden,
+nur sind es dort Milliarden.
+
+**Zum Nachlesen im Code:** Das ganze Netz steht in [`assets/netz.js`](assets/netz.js), rund 80 Zeilen
+JavaScript ohne Bibliotheken. `berechne()` rechnet vorwärts, `trainiereEpoche()` ist das Lernen.
 
 Online: https://masdrive.ch/neuronet/
 
@@ -49,6 +58,10 @@ Keine Konfiguration, keine Daten, kein Login, keine fremden Bibliotheken.
 Jeder Webserver mit PHP 8 genügt. Für Wartungsarbeiten `_app_offline.htm` in `app_offline.htm` umbenennen.
 Die Besucherstatistik (`tracker.js` in `includes/start.php`) gehört zu masdrive.ch; wer die App selbst
 betreibt, entfernt diese Zeile.
+
+## Lizenz
+
+[MIT](LICENSE)
 
 ## Lokal testen
 

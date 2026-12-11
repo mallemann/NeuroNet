@@ -4,8 +4,18 @@
 
 ![NeuroNet: training and testing the network](TopIMG.jpg)
 
-A simple neural network to play with: two inputs, two hidden neurons, one output.
-It learns **XOR, AND, addition and multiplication** and shows all weights and intermediate values.
+**Understand AI from the ground up.** NeuroNet is a neural network small enough to grasp completely:
+two inputs, two hidden neurons, one output, nine numbers in total (weights and bias values).
+It learns **XOR, AND, addition and multiplication**. You watch the numbers settle during
+training and can follow every step of the calculation.
+
+Nobody programs the solution: the same network learns all four tasks, from examples alone.
+Large AI models, too, consist at their core of weights that are adjusted step by step during training,
+only there are billions of them.
+
+**Read the code:** The whole network is in [`assets/netz.js`](assets/netz.js), about 80 lines of
+JavaScript without libraries. `berechne()` ("calculate") runs the network forward, `trainiereEpoche()`
+("train epoch") is the learning. Comments and interface are in German.
 
 Online: https://masdrive.ch/neuronet/ (German)
 
@@ -49,6 +59,10 @@ No configuration, no data, no login, no third-party libraries.
 Any web server with PHP 8 will do. For maintenance, rename `_app_offline.htm` to `app_offline.htm`.
 The visitor statistics (`tracker.js` in `includes/start.php`) belong to masdrive.ch; remove that line
 if you run the app yourself.
+
+## License
+
+[MIT](LICENSE)
 
 ## Local testing
 

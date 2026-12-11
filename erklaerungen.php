@@ -1,7 +1,8 @@
 <?php
 require __DIR__ . '/includes/start.php';
 
-kopf('NeuroNet · Links und Erklärungen');
+kopf('NeuroNet · Das XOR-Problem und die Rechenschritte erklärt',
+    'Warum ein neuronales Netz für XOR eine versteckte Schicht braucht: Gewichte, Bias, Sigmoidfunktion und alle Rechenschritte erklärt.', 'erklaerungen.php');
 
 $sigmoid = fn(float $x): float => 1 / (1 + exp(-$x));
 

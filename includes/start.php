@@ -21,8 +21,8 @@ function asset(string $pfad): string
     return h($pfad . '?v=' . (is_file($datei) ? filemtime($datei) : NN_VERSION));
 }
 
-/** Seitenkopf. $tracker: Besucherstatistik einbinden. */
-function kopf(string $titel, bool $tracker = false): void
+/** Seitenkopf. $seite: Dateiname für die Canonical-Adresse (leer = Startseite), $tracker: Besucherstatistik einbinden. */
+function kopf(string $titel, string $beschreibung, string $seite = '', bool $tracker = false): void
 {
     ?>
 <!DOCTYPE html>
@@ -31,6 +31,12 @@ function kopf(string $titel, bool $tracker = false): void
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= h($titel) ?></title>
+<meta name="description" content="<?= h($beschreibung) ?>">
+<link rel="canonical" href="https://masdrive.ch/neuronet/<?= h($seite) ?>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<?= h($titel) ?>">
+<meta property="og:description" content="<?= h($beschreibung) ?>">
+<meta property="og:url" content="https://masdrive.ch/neuronet/<?= h($seite) ?>">
 <link rel="icon" href="<?= asset('favicon.ico') ?>">
 <link rel="stylesheet" href="<?= asset('assets/app.css') ?>">
 <?php if ($tracker): ?>

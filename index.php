@@ -36,7 +36,8 @@ $tabellen = [
     'Multiplikation' => ['100 Beispiele mit Zufallszahlen z zwischen 0 und 1', [['z₁', 'z₂', 'z₁ · z₂']]],
 ];
 
-kopf('NeuroNet · Neuronales Netz', true);
+kopf('NeuroNet · Neuronales Netz im Browser trainieren',
+    'KI von ganz unten verstehen: Trainiere ein kleines neuronales Netz im Browser mit XOR, AND, Addition oder Multiplikation und rechne jeden Schritt nach.', '', true);
 ?>
   <header class="kopf">
     <div>
@@ -48,25 +49,30 @@ kopf('NeuroNet · Neuronales Netz', true);
 
   <details class="panel">
     <summary>Was passiert hier?</summary>
-    <div class="text">
+    <div class="text weit">
+      <div class="duo">
       <p>Ein neuronales Netz ist ein Modell des maschinellen Lernens. Es ist dem Gehirn nachempfunden, in dem biologische Neuronen zusammenwirken, um Muster zu erkennen, Optionen abzuwägen und Schlüsse zu ziehen.</p>
       <p>Dieses Netz gehört zu den einfachsten, die denkbar sind: zwei Eingabeneuronen (links), eine versteckte Schicht mit zwei Neuronen (Mitte) und ein Ausgabeneuron (rechts). Mit mehr Neuronen und Schichten lassen sich viel komplexere Aufgaben lernen.</p>
       <p>Der Wert eines Neurons berechnet sich aus den Werten der vorausgehenden Neuronen: <b>Sigmoid (Wert 1 · Gewicht 1 + Wert 2 · Gewicht 2 + Bias)</b>. Die Sigmoidfunktion wandelt jede Zahl in einen Wert zwischen 0 und 1 um.</p>
-      <p>Das Training sucht Gewichte und Bias-Werte, die zu möglichst genauen Resultaten führen. Es ist also keine feste Funktion programmiert, was für diese Aufgaben trivial wäre. Dasselbe Netz lernt alle vier Aufgaben, nur die Trainingsdaten sind verschieden:</p>
+      <p>Das Training sucht Gewichte und Bias-Werte, die zu möglichst genauen Resultaten führen. Niemand programmiert dabei die Lösung: Dasselbe Netz lernt alle vier Aufgaben, allein aus Beispielen. Auch grosse KI-Modelle bestehen im Kern aus Gewichten, die beim Training schrittweise angepasst werden, nur sind es dort Milliarden.</p>
+      </div>
+      <p class="vor">Nur die Trainingsdaten sind je Aufgabe verschieden:</p>
       <div class="aufgaben">
         <?php foreach ($tabellen as $titel => [$info, $zeilen]): ?>
           <div>
             <h3><?= h($titel) ?></h3>
-            <?php if ($info !== ''): ?><p><?= h($info) ?></p><?php endif; ?>
             <table>
               <thead><tr><th>A</th><th>B</th><th>Erwartet</th></tr></thead>
               <tbody><?php foreach ($zeilen as $z): ?><tr><?php foreach ($z as $wert): ?><td><?= h((string)$wert) ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody>
             </table>
+            <?php if ($info !== ''): ?><p><?= h($info) ?></p><?php endif; ?>
           </div>
         <?php endforeach; ?>
       </div>
+      <div class="duo">
       <p><b>So probierst du es aus:</b> Trainiere das Netz zuerst mit wenig Epochen, zum Beispiel 10'000, und teste die Ausgabe. Trainiere dann mit 100'000 Epochen und vergleiche: Die Ausgabe wird genauer.</p>
       <p>Jedes Training beginnt mit neuen Zufallswerten. Bei XOR bleibt das Netz deshalb manchmal in einer Sackgasse stecken, aus der auch mehr Epochen nicht herausführen. Dann hilft nur ein neuer Anlauf.</p>
+      </div>
     </div>
   </details>
 

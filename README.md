@@ -1,6 +1,6 @@
 🇩🇪 **Deutsch** | 🇬🇧 [English](README.en.md)
 
-# NeuroNet 2.0
+# NeuroNet 2.1
 
 ![NeuroNet: Netz trainieren und testen](TopIMG.jpg)
 
@@ -15,6 +15,7 @@ nur sind es dort Milliarden.
 
 **Zum Nachlesen im Code:** Das ganze Netz steht in [`assets/netz.js`](assets/netz.js), rund 80 Zeilen
 JavaScript ohne Bibliotheken. `berechne()` rechnet vorwärts, `trainiereEpoche()` ist das Lernen.
+Die App zeigt beide Funktionen auch selbst an (Seite «Links und Erklärungen», Abschnitt «Der Code»).
 
 Online: https://masdrive.ch/neuronet/
 
@@ -24,10 +25,11 @@ die Seiten aus, **das Training läuft im Browser** (JavaScript, Web Worker) und 
 ## Funktionen
 
 - Vier Aufgaben, 1 bis 1'000'000 Trainingsepochen
-- Gewichte und Fehlerkurve live während des Trainings, jederzeit abbrechbar
+- Gewichte und Fehlerkurve (logarithmische Skala) live während des Trainings, jederzeit abbrechbar
 - Test mit eigenen Eingaben, mit Rechenweg für jedes Neuron
 - Gewichte und Bias-Werte von Hand veränderbar
-- Seite mit Erklärungen: XOR-Problem, Berechnungsschritte, Sigmoidfunktion
+- Seite mit Erklärungen: XOR-Problem, Berechnungsschritte, Sigmoidfunktion und der Code des Netzes,
+  direkt aus `netz.js` gelesen
 
 ## Lernverfahren
 

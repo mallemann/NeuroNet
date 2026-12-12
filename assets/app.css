@@ -142,3 +142,13 @@ code{font-family:var(--mono);font-size:12px}
   .achse{font-size:30px}
   th,td{padding:5px 8px}
 }
+
+/* Code-Anzeige */
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px}
+.code-titel{font-size:14px;margin:22px 0 6px}
+.code-titel code{color:var(--muted);font-weight:400;margin-left:6px}
+.code-text{font-size:15px;max-width:75ch;margin-bottom:10px}
+.quellcode{font-family:var(--mono);font-variant-ligatures:none;font-size:13px;line-height:1.55;background:rgba(0,0,0,.3);border:1px solid var(--card-br);border-radius:12px;padding:14px 16px;overflow-x:auto;tab-size:2}
+.quellcode code{font-size:inherit}
+.kommentar{color:#8fa2bd;font-style:italic}
+@media (max-width:600px){.quellcode{font-size:12px;padding:12px}}

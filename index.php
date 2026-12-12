@@ -44,7 +44,10 @@ kopf('NeuroNet · Neuronales Netz im Browser trainieren',
       <h1><span class="akzent">◈</span> NeuroNet</h1>
       <div class="sub">Ein einfaches neuronales Netz, das XOR, AND, Addition und Multiplikation lernen kann</div>
     </div>
-    <a class="knopf zweit" href="erklaerungen.php">Links und Erklärungen</a>
+    <div class="knoepfe">
+      <a class="knopf zweit" href="erklaerungen.php">Links und Erklärungen</a>
+      <a class="knopf zweit" href="erklaerungen.php#code">Code ansehen</a>
+    </div>
   </header>
 
   <details class="panel">
@@ -145,7 +148,7 @@ kopf('NeuroNet · Neuronales Netz im Browser trainieren',
   </section>
 
   <section class="panel">
-    <h2>Fehler während des Trainings <small>Summe der Abweichungen über alle Beispiele</small></h2>
+    <h2>Fehler während des Trainings <small>Summe der Abweichungen über alle Beispiele, logarithmische Skala</small></h2>
     <div class="kurve" id="kurve">
       <p class="leer">Die Kurve erscheint, sobald das Netz trainiert wird.</p>
     </div>

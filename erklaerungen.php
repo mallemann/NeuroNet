@@ -12,6 +12,31 @@ for ($x = -6.0; $x <= 6.001; $x += 0.25) {
     $punkte[] = round(40 + ($x + 6) / 12 * 400, 1) . ',' . round(140 - 120 * $sigmoid($x), 1);
 }
 
+/**
+ * Ausschnitt aus assets/netz.js: die Funktion bzw. Konstante $name samt Kommentar darüber.
+ * Gelesen wird die echte Datei, damit Anzeige und ausgeführter Code nie auseinanderlaufen.
+ */
+function codeteil(string $quelle, string $name): ?string
+{
+    if (!preg_match('/^((?:  \/\*\*[^\n]*\n)?)  (const ' . $name . ' = [^\n]*\n|function ' . $name . '\(.*?\n  \}\n)/ms', $quelle, $m)) {
+        return null;
+    }
+    return preg_replace('/^  /m', '', rtrim($m[1] . $m[2]));
+}
+
+/** Code als HTML, Kommentare abgesetzt. */
+function code_html(string $code): string
+{
+    return preg_replace('/(\/\*\*.*?\*\/|\/\/[^\n]*)/s', '<span class="kommentar">$1</span>', h($code));
+}
+
+$quelle = str_replace("\r\n", "\n", (string)@file_get_contents(__DIR__ . '/assets/netz.js'));
+$code = [
+    ['sigmoid', 'Die Aktivierungsfunktion', 'Eine Zeile: Sie macht aus jeder Zahl einen Wert zwischen 0 und 1.'],
+    ['berechne', 'Das Netz rechnet', 'Jedes Neuron multipliziert die Werte davor mit seinen Gewichten, zählt sie zusammen, addiert den Bias und schickt das Ergebnis durch die Sigmoidfunktion. Mehr passiert beim Rechnen nicht.'],
+    ['trainiereEpoche', 'Das Netz lernt', 'Für jedes Beispiel rechnet die Funktion zuerst wie oben, vergleicht die Ausgabe mit dem erwarteten Wert und schiebt jedes Gewicht ein kleines Stück in die Richtung, die den Fehler verkleinert (Backpropagation). Eine Epoche ist ein Durchgang durch alle Beispiele; das Training wiederholt das zehntausende Male.'],
+];
+
 // Lösung des XOR-Problems: Neuron 1 rechnet ODER, Neuron 2 NICHT-UND, die Ausgabe UND.
 $xor = [];
 foreach ([[0, 0], [0, 1], [1, 0], [1, 1]] as [$a, $b]) {
@@ -23,7 +48,7 @@ foreach ([[0, 0], [0, 1], [1, 0], [1, 1]] as [$a, $b]) {
   <header class="kopf">
     <div>
       <h1><span class="akzent">◈</span> Links und Erklärungen</h1>
-      <div class="sub">Hintergrund und Berechnungsschritte</div>
+      <div class="sub">Hintergrund, Berechnungsschritte und der Code</div>
     </div>
     <a class="knopf zweit" href="./">← Zurück zum Netz</a>
   </header>
@@ -99,5 +124,18 @@ foreach ([[0, 0], [0, 1], [1, 0], [1, 1]] as [$a, $b]) {
         <text x="222" y="20">1</text><text class="m" x="240" y="158">0</text><text class="m" x="40" y="158">−6</text><text class="m" x="440" y="158">6</text>
       </svg>
     </div>
+  </section>
+
+  <section class="panel" id="code">
+    <h2>Der Code <small>JavaScript, direkt aus der Datei, die das Netz rechnet</small></h2>
+    <div class="text">
+      <p>Das ganze Netz steht in einer einzigen Datei ohne Bibliotheken. Hier die drei Teile, auf die es ankommt. Die Gewichte heissen wie in der Grafik: <code>ga1</code> ist das Gewicht von Eingabe A zu Neuron 1, <code>b1</code> der Bias von Neuron 1.</p>
+    </div>
+    <?php foreach ($code as [$name, $titel, $text]): $teil = codeteil($quelle, $name); if ($teil === null) { continue; } ?>
+      <h3 class="code-titel"><?= h($titel) ?> <code><?= h($name) ?></code></h3>
+      <p class="code-text"><?= h($text) ?></p>
+      <pre class="quellcode"><code><?= code_html($teil) ?></code></pre>
+    <?php endforeach; ?>
+    <p class="code-text"><a href="https://github.com/mallemann/NeuroNet/blob/master/assets/netz.js" target="_blank" rel="noopener">Ganze Datei netz.js auf GitHub ↗</a></p>
   </section>
 <?php fuss();

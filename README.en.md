@@ -1,6 +1,6 @@
 🇩🇪 [Deutsch](README.md) | 🇬🇧 **English**
 
-# NeuroNet 2.0
+# NeuroNet 2.1
 
 ![NeuroNet: training and testing the network](TopIMG.jpg)
 
@@ -15,7 +15,8 @@ only there are billions of them.
 
 **Read the code:** The whole network is in [`assets/netz.js`](assets/netz.js), about 80 lines of
 JavaScript without libraries. `berechne()` ("calculate") runs the network forward, `trainiereEpoche()`
-("train epoch") is the learning. Comments and interface are in German.
+("train epoch") is the learning. Comments and interface are in German. The app also shows both
+functions itself (page «Links und Erklärungen», section «Der Code»).
 
 Online: https://masdrive.ch/neuronet/ (German)
 
@@ -25,10 +26,11 @@ the pages, **training runs in the browser** (JavaScript, web worker) and puts no
 ## Features
 
 - Four tasks, 1 to 1,000,000 training epochs
-- Weights and error curve live during training, which can be cancelled at any time
+- Weights and error curve (logarithmic scale) live during training, which can be cancelled at any time
 - Test with your own inputs, including the calculation for each neuron
 - Weights and bias values can be changed by hand
-- Page with explanations: XOR problem, calculation steps, sigmoid function
+- Page with explanations: XOR problem, calculation steps, sigmoid function and the network's code,
+  read directly from `netz.js`
 
 ## Learning method
 

@@ -50,10 +50,14 @@
     for (let i = 0; i < daten.length; i++) {
       const a = daten[i][0];
       const b = daten[i][1];
+
+      // Vorwärts rechnen, genau wie in berechne()
       const n1 = sigmoid(n.ga1 * a + n.gb1 * b + n.b1);
       const n2 = sigmoid(n.ga2 * a + n.gb2 * b + n.b2);
       const aus = sigmoid(n.g1a * n1 + n.g2a * n2 + n.ba);
 
+
+      // Wie weit liegt die Ausgabe neben dem erwarteten Wert?
       const abweichung = daten[i][2] - aus;
       fehler += Math.abs(abweichung);
 
@@ -62,6 +66,7 @@
       const d1 = dAus * n.g1a * n1 * (1 - n1);
       const d2 = dAus * n.g2a * n2 * (1 - n2);
 
+      // Jedes Gewicht ein kleines Stück in die Richtung verschieben, die den Fehler verkleinert
       n.g1a += LERNRATE * dAus * n1;
       n.g2a += LERNRATE * dAus * n2;
       n.ba += LERNRATE * dAus;

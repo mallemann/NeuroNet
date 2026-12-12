@@ -237,11 +237,8 @@
     return el;
   }
 
-  /** Runde Obergrenze für die y-Achse (1, 2 oder 5 mal Zehnerpotenz). */
-  function rundeAuf(wert) {
-    const p = Math.pow(10, Math.floor(Math.log10(wert)));
-    return [1, 2, 5, 10].map(f => f * p).find(x => x >= wert);
-  }
+  /** Beschriftung einer Zehnerpotenz: 1'000, 10, 1, 0.1, 0.01 … */
+  const potenzText = k => k >= 0 ? ganz(10 ** k) : (10 ** k).toFixed(-k);
 
   function zeichneKurve(bis) {
     const box = $('kurve');
@@ -251,15 +248,21 @@
       $('kurveTabelle').tBodies[0].replaceChildren();
       return;
     }
-    const max = rundeAuf(Math.max(...verlauf.map(p => p.fehler)));
+    // Logarithmische y-Achse: Jede Zehnerpotenz bekommt gleich viel Platz. So bleibt auch die
+    // langsame Verbesserung nach dem steilen Abfall am Anfang sichtbar.
+    const log = f => Math.log10(Math.max(f, 1e-9));
+    const fehlerwerte = verlauf.map(p => p.fehler);
+    const oben = Math.ceil(log(Math.max(...fehlerwerte)));
+    const unten = Math.min(Math.floor(log(Math.min(...fehlerwerte))), oben - 1);
     kurveX = epoche => RAND.l + (B - RAND.l - RAND.r) * epoche / bis;
-    kurveY = fehler => RAND.o + (H - RAND.o - RAND.u) * (1 - fehler / max);
+    kurveY = fehler => RAND.o + (H - RAND.o - RAND.u) * (oben - log(fehler)) / (oben - unten);
 
     const svg = svgTeil('svg', { viewBox: `0 0 ${B} ${H}`, role: 'img', 'aria-label': 'Fehler nach Epoche' });
-    for (const anteil of [0, 0.5, 1]) {
-      const y = kurveY(max * anteil);
+    const schritt = Math.ceil((oben - unten) / 6); // höchstens etwa sechs Rasterlinien
+    for (let k = oben; k >= unten; k -= schritt) {
+      const y = kurveY(10 ** k);
       svg.append(svgTeil('line', { class: 'raster', x1: RAND.l, x2: B - RAND.r, y1: y, y2: y }));
-      svg.append(svgTeil('text', { class: 'achse', x: RAND.l - 10, y, 'text-anchor': 'end', 'dominant-baseline': 'central' }, String(+(max * anteil).toPrecision(3))));
+      svg.append(svgTeil('text', { class: 'achse', x: RAND.l - 10, y, 'text-anchor': 'end', 'dominant-baseline': 'central' }, potenzText(k)));
     }
     svg.append(svgTeil('text', { class: 'achse', x: RAND.l, y: H - 8 }, '0'));
     svg.append(svgTeil('text', { class: 'achse', x: (RAND.l + B - RAND.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Epochen'));

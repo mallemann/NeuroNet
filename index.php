@@ -86,7 +86,7 @@ kopf('NeuroNet · Neuronales Netz im Browser trainieren',
         <fieldset id="trainFelder">
           <div class="segs" role="radiogroup" aria-label="Aufgabe">
             <?php foreach ($aufgaben as $id => $name): ?>
-              <label class="seg"><input type="radio" name="aufgabe" value="<?= $id ?>"<?= $id === 'xor' ? ' checked' : '' ?>><span><?= h($name) ?></span></label>
+              <label class="seg"><input type="radio" name="aufgabe" value="<?= $id ?>"<?= $id === 'add' ? ' checked' : '' ?>><span><?= h($name) ?></span></label>
             <?php endforeach; ?>
           </div>
           <label class="feld">Epochen <input type="text" inputmode="numeric" id="epochen" value="10000" autocomplete="off"></label>

@@ -57,6 +57,7 @@ foreach ([[0, 0], [0, 1], [1, 0], [1, 1]] as [$a, $b]) {
     <h2>Weiterführende Links</h2>
     <div class="links">
       <a class="knopf zweit" href="https://masdrive.ch/neuronet2/" target="_blank" rel="noopener">Weiter zu NeuroNet2 ↗</a>
+      <a class="knopf zweit" href="https://github.com/mallemann/NeuroNet" target="_blank" rel="noopener">Repo auf GitHub ↗</a>
       <a class="knopf zweit" href="https://de.wikipedia.org/wiki/K%C3%BCnstliches_neuronales_Netz" target="_blank" rel="noopener">Wikipedia ↗</a>
       <a class="knopf zweit" href="https://www.youtube.com/watch?v=kNPGXgzxoHw" target="_blank" rel="noopener">Video ↗</a>
       <a class="knopf zweit" href="https://www.ibm.com/de-de/topics/neural-networks" target="_blank" rel="noopener">IBM-Artikel ↗</a>

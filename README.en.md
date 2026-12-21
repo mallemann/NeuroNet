@@ -20,6 +20,9 @@ functions itself (page «Links und Erklärungen», section «Der Code»).
 
 Online: https://masdrive.ch/neuronet/ (German)
 
+Next step: [NeuroNet2](https://masdrive.ch/neuronet2/) learns the four basic arithmetic operations with the
+numbers 1 to 100, using one or two hidden layers (German).
+
 Version 2.0 (December 2026) replaces the former ASP.NET WebForms app (VB.NET). PHP only serves
 the pages, **training runs in the browser** (JavaScript, web worker) and puts no load on the server.
 

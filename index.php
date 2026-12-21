@@ -47,6 +47,7 @@ kopf('NeuroNet · Neuronales Netz im Browser trainieren',
     <div class="knoepfe">
       <a class="knopf zweit" href="erklaerungen.php">Links und Erklärungen</a>
       <a class="knopf zweit" href="erklaerungen.php#code">Code ansehen</a>
+      <a class="knopf zweit" href="https://masdrive.ch/neuronet2/" target="_blank" rel="noopener">Weiter zu NeuroNet2 ↗</a>
     </div>
   </header>
 

@@ -19,6 +19,9 @@ Die App zeigt beide Funktionen auch selbst an (Seite «Links und Erklärungen»,
 
 Online: https://masdrive.ch/neuronet/
 
+Wie es weitergeht: [NeuroNet2](https://masdrive.ch/neuronet2/) lernt die vier Grundrechenarten mit den Zahlen
+1 bis 100, mit einer oder zwei versteckten Schichten.
+
 Version 2.0 (Dezember 2026) ersetzt die frühere ASP.NET-WebForms-App (VB.NET). PHP liefert nur noch
 die Seiten aus, **das Training läuft im Browser** (JavaScript, Web Worker) und belastet den Server nicht.
 

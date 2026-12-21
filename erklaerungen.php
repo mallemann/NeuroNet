@@ -132,6 +132,9 @@ foreach ([[0, 0], [0, 1], [1, 0], [1, 1]] as [$a, $b]) {
     <div class="text">
       <p>Das ganze Netz steht in einer einzigen Datei ohne Bibliotheken. Hier die drei Teile, auf die es ankommt. Die Gewichte heissen wie in der Grafik: <code>ga1</code> ist das Gewicht von Eingabe A zu Neuron 1, <code>b1</code> der Bias von Neuron 1.</p>
     </div>
+    <div class="links code-links">
+      <a class="knopf zweit" href="https://github.com/mallemann/NeuroNet" target="_blank" rel="noopener">Repo auf GitHub ↗</a>
+    </div>
     <?php foreach ($code as [$name, $titel, $text]): $teil = codeteil($quelle, $name); if ($teil === null) { continue; } ?>
       <h3 class="code-titel"><?= h($titel) ?> <code><?= h($name) ?></code></h3>
       <p class="code-text"><?= h($text) ?></p>

@@ -55,6 +55,7 @@ attempt helps.
 | `assets/training.js` | Background training (web worker) |
 | `assets/app.js` | Controls, network diagram and error curve |
 | `assets/app.css` | Styling |
+| `assets/icons/`, `manifest.webmanifest` | Home screen icon (iPhone/Android) |
 | `web.config` | Access protection for IIS |
 
 No configuration, no data, no login, no third-party libraries.

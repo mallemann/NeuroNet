@@ -54,6 +54,7 @@ Anlauf hilft.
 | `assets/training.js` | Training im Hintergrund (Web Worker) |
 | `assets/app.js` | Bedienung, Netzgrafik und Fehlerkurve |
 | `assets/app.css` | Gestaltung |
+| `assets/icons/`, `manifest.webmanifest` | Icon für den Startbildschirm (iPhone/Android) |
 | `web.config` | Zugriffsschutz für IIS |
 
 Keine Konfiguration, keine Daten, kein Login, keine fremden Bibliotheken.
